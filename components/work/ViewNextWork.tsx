@@ -5,7 +5,7 @@ export function ViewNextWork({ project }: { project: WorkProject }) {
   return (
     <div className="py-16 flex flex-col gap-6">
       {/* Label */}
-      <div className="flex items-center gap-2">
+      <div data-reveal className="flex items-center gap-2">
         <span className="text-body text-[var(--color-primary-500)]">View next project</span>
         <svg
           width="16" height="16" viewBox="0 0 16 16" fill="none"

@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { AnimatedLogo } from '@/components/ui/AnimatedLogo'
 
 const footerLinks = [
   { label: 'Work',       href: '/#works',    anchor: true,  external: false },
@@ -15,23 +15,22 @@ export function Footer() {
         {/* Left */}
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-1">
-            <div className="relative h-[65px] w-[169px] shrink-0">
-              <Image
-                src="/images/logo/wordmark.svg"
-                alt="Gazi Taufiq"
-                fill
-                className="object-contain object-left"
-              />
-            </div>
+            {/* Writes itself once, when the footer scrolls into view */}
+            <AnimatedLogo
+              trigger="inview"
+              duration={4.2}
+              fallbackSrc="/images/logo/gazi-taufiq-logo-static.svg"
+              className="w-[169px] shrink-0"
+            />
             <span className="text-body text-[var(--color-text-secondary)]">©2026</span>
           </div>
-          <p className="text-body text-[var(--color-text-secondary)]">
+          <p data-reveal className="text-body text-[var(--color-text-secondary)]">
             Designed and coded with chowmein &amp; chaa-biskut
           </p>
         </div>
 
         {/* Nav links */}
-        <nav aria-label="Footer navigation">
+        <nav data-reveal aria-label="Footer navigation">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {footerLinks.map(({ label, href, anchor, external }) => (
               <li key={label}>

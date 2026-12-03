@@ -6,6 +6,7 @@ import styles from './AboutCollage.module.css'
 function Photo({ photo, className }: { photo: AboutPhoto; className?: string }) {
   return (
     <div
+      data-reveal="image"
       className={cn(styles.photo, className)}
       // The photo's own proportions, used on small screens and for the shorter portrait
       style={{ '--ar': `${photo.width} / ${photo.height}` } as React.CSSProperties}
@@ -31,7 +32,7 @@ function TextBlock({
   className: string
 }) {
   return (
-    <div className={cn(styles.text, className)}>
+    <div data-reveal className={cn(styles.text, className)}>
       <h2 className={cn('text-heading', styles.title, styles[tone])}>{text.heading}</h2>
       <div className={cn('text-body', styles.body)}>
         {text.paragraphs.map((paragraph) => (
@@ -51,8 +52,8 @@ export function AboutCollage() {
 
   return (
     <div className={styles.frame}>
-      <div className={styles.grid}>
-        <h1 className={cn('text-heading', styles.heading)}>About Me</h1>
+      <div data-reveal-group className={styles.grid}>
+        <h1 data-reveal className={cn('text-heading', styles.heading)}>About Me</h1>
 
         <Photo photo={p.portraitMural} className={styles.mural} />
         <Photo photo={p.portraitLookingUp} className={styles.lookingUp} />
@@ -71,14 +72,14 @@ export function AboutCollage() {
         <Photo photo={p.motorbikeGauge} className={styles.moto} />
       </div>
 
-      <div className={styles.strip}>
+      <div data-reveal-group className={styles.strip}>
         <Photo photo={p.galleryGroup} />
         <Photo photo={p.nightPortrait} />
         <Photo photo={p.sketch} />
         <Photo photo={p.fishingNets} />
       </div>
 
-      <h2 className={cn('text-heading', styles.thanks)}>Thank you for reading!</h2>
+      <h2 data-reveal className={cn('text-heading', styles.thanks)}>Thank you for reading!</h2>
     </div>
   )
 }

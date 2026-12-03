@@ -1,0 +1,78 @@
+/*
+  Reveal animations (see lib/reveal.ts).
+
+  Mark things in the markup:
+    data-reveal                 a block: fades in and rises 16px
+    data-reveal="image"         an image box: the box stays still, the picture inside settles from a tilt
+    data-reveal-group           on a parent: its marked children stagger by 80ms (400ms at most)
+
+  Content stays visible without JavaScript. The hidden starting state only applies under
+  `.js-reveal`, which a tiny inline script in <head> adds (never with reduced motion), so there is
+  no flash and no blank page if the scripts fail. Only transform and opacity animate, so the
+  elements keep their space and nothing shifts. Nothing is ever display:none or visibility:hidden.
+
+  State, set by lib/reveal.ts in data-reveal-state:
+    (none) / pending   hidden
+    in                 animating to the resting state
+    done               finished: none of these rules apply any more
+*/
+:root {
+  --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ─── Blocks ─────────────────────────────────────────────── */
+.js-reveal [data-reveal]:not([data-reveal='image']):not([data-reveal-state='done']) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.js-reveal [data-reveal]:not([data-reveal='image'])[data-reveal-state='in'] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 700ms var(--reveal-ease) var(--reveal-delay, 0ms),
+    transform 700ms var(--reveal-ease) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+/* ─── Images ─────────────────────────────────────────────── */
+/* The box never moves, scales or rotates. isolation keeps Safari clipping the rounded corners. */
+.js-reveal [data-reveal='image']:not([data-reveal-state='done']) {
+  overflow: hidden;
+  isolation: isolate;
+}
+/* The picture inside: tilted and zoomed just enough to cover the box (--reveal-scale is computed
+   per image in lib/reveal.ts). Rotate and scale share one transform, one duration and one easing,
+   so no corner is ever left empty. */
+.js-reveal [data-reveal='image']:not([data-reveal-state='done']) > :is(img, picture) {
+  opacity: 0;
+  transform: rotate(var(--reveal-angle, 5deg)) scale(var(--reveal-scale, 1.1));
+  transform-origin: center;
+}
+/* A clip laid over the picture (the side quest thumbnails) turns with it, and keeps its own opacity */
+.js-reveal [data-reveal='image']:not([data-reveal-state='done']) > video {
+  transform: rotate(var(--reveal-angle, 5deg)) scale(var(--reveal-scale, 1.1));
+  transform-origin: center;
+}
+.js-reveal [data-reveal='image'][data-reveal-state='in'] > :is(img, picture) {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 1100ms var(--reveal-ease) var(--reveal-delay, 0ms),
+    opacity 500ms var(--reveal-ease) var(--reveal-delay, 0ms);
+  will-change: transform, opacity;
+}
+.js-reveal [data-reveal='image'][data-reveal-state='in'] > video {
+  transform: none;
+  transition: transform 1100ms var(--reveal-ease) var(--reveal-delay, 0ms);
+  will-change: transform;
+}
+
+/* Belt and braces: with reduced motion nothing is hidden or moved */
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal [data-reveal],
+  .js-reveal [data-reveal] > :is(img, picture, video) {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

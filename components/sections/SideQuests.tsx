@@ -18,7 +18,7 @@ export function SideQuests({ limit, showViewMore = false, showHeader = true }: S
     <section className="max-w-[1600px] mx-auto px-6 md:px-12 py-20">
       {/* Section header */}
       {showHeader && (
-        <div className="flex flex-col items-center gap-3 mb-12">
+        <div data-reveal className="flex flex-col items-center gap-3 mb-12">
           <h2 className="text-heading text-[var(--color-black-50)]">Side Quests</h2>
           <p className="text-body text-[var(--color-text-secondary)] text-center">
             Experiments, more classroom projects and super fun-stuff
@@ -27,7 +27,7 @@ export function SideQuests({ limit, showViewMore = false, showHeader = true }: S
       )}
 
       {/* Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div data-reveal-group className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {items.map((project) => (
           <SideQuestCard key={project.id} project={project} />
         ))}
@@ -35,7 +35,7 @@ export function SideQuests({ limit, showViewMore = false, showHeader = true }: S
 
       {/* View more link — home page only */}
       {showViewMore && (
-        <div className="flex justify-center mt-12">
+        <div data-reveal className="flex justify-center mt-12">
           <Link
             href="/playground"
             className="link-sweep flex items-center gap-2 text-body text-[var(--color-primary-500)]"

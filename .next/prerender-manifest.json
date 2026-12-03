@@ -1,11 +1,1 @@
-{
-  "version": 4,
-  "routes": {},
-  "dynamicRoutes": {},
-  "notFoundRoutes": [],
-  "preview": {
-    "previewModeId": "2feb9a2de1f1c438c86a1d23c978c987",
-    "previewModeSigningKey": "6f2ce18ade66635dce828ee81047d20745e1c61a8f4c211fabd2f0bc3cf5fbb1",
-    "previewModeEncryptionKey": "86461990ef5b0a2517a63e5a83f471bbfab6d00009f8fa986e13e9dc495cc18a"
-  }
-}
+{"version":4,"routes":{"/work/amadeus-ux":{},"/work/amadeus-errors":{},"/work/kafego":{},"/work/nid-classroom":{}},"dynamicRoutes":{"/work/[slug]":{"dataRoute":null,"dataRouteRegex":null,"fallback":null,"fallbackRevalidate":false,"fallbackSourceRoute":"/work/[slug]","routeRegex":"^\\/work\\/([^/]+?)(?:\\/)?$","allowHeader":[]}},"notFoundRoutes":[],"preview":{"previewModeId":"0b7ad5910a1cf07bf7aba1673082727c","previewModeSigningKey":"b19821593622b8d109066ab167eecf33ce7406a09f931148269740f1f47e91f5","previewModeEncryptionKey":"aa0e56f68adfd9cd0ea07f7d535a725c4a40f6bb27cd0c6ec0f11cbff97c8db6"}}

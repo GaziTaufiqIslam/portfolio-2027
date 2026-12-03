@@ -17,6 +17,7 @@ export function WorkCard({ project, variant = 'full' }: WorkCardProps) {
     return (
       <Link
         href={`/work/${project.slug}`}
+        data-reveal
         className="group flex gap-6 items-center p-6 border border-[var(--color-primary-200)] rounded-2xl w-full hover:border-[var(--color-primary-500)] hover:bg-[var(--color-white)] transition-colors duration-300"
       >
         {/* Text */}
@@ -54,10 +55,10 @@ export function WorkCard({ project, variant = 'full' }: WorkCardProps) {
       <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10 -mx-[17px] px-4 py-6 md:-mx-[25px] md:px-6 border border-transparent hover:border-[var(--color-primary-200)] hover:bg-[var(--color-white)] hover:shadow-soft rounded-2xl transition-all duration-300">
 
         {/* Text column — fills available space, max 80% at 2xl+ */}
-        <div className="flex flex-col gap-8 w-full lg:flex-1 lg:min-w-0 2xl:max-w-[80%]">
+        <div data-reveal-group className="flex flex-col gap-8 w-full lg:flex-1 lg:min-w-0 2xl:max-w-[80%]">
 
           {/* Overline: type · dot · org logo */}
-          <div className="flex items-center gap-2 flex-wrap">
+          <div data-reveal className="flex items-center gap-2 flex-wrap">
             <span
               className="text-[var(--color-black-50)] whitespace-nowrap"
               style={{ fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: '14px', lineHeight: 1.4 }}
@@ -71,7 +72,7 @@ export function WorkCard({ project, variant = 'full' }: WorkCardProps) {
           </div>
 
           {/* Body block: title + description + hook */}
-          <div className="flex flex-col gap-6">
+          <div data-reveal className="flex flex-col gap-6">
             {/* Title — 24px Medium */}
             <h3
               className="text-[var(--color-black-50)] group-hover:text-[var(--color-primary-500)] transition-colors"
@@ -102,7 +103,7 @@ export function WorkCard({ project, variant = 'full' }: WorkCardProps) {
           </div>
 
           {/* Chips — gap-16px per Figma */}
-          <div className="flex flex-wrap gap-4">
+          <div data-reveal className="flex flex-wrap gap-4">
             {project.chips.map((chip) => (
               <Chip key={chip.label} label={chip.label} size="small" />
             ))}
@@ -110,7 +111,7 @@ export function WorkCard({ project, variant = 'full' }: WorkCardProps) {
         </div>
 
         {/* Image — proportional width, capped at 486px */}
-        <div className="relative w-full lg:w-[38%] lg:max-w-[486px] h-[240px] lg:h-[364px] rounded-lg overflow-hidden shrink-0">
+        <div data-reveal="image" className="relative w-full lg:w-[38%] lg:max-w-[486px] h-[240px] lg:h-[364px] rounded-lg overflow-hidden shrink-0">
           <Image
             src={project.heroImage}
             alt={project.title}

@@ -12,7 +12,7 @@ export function WorkHero({ project }: { project: WorkProject }) {
         {/* Title + image */}
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
           {/* Text */}
-          <div className="flex flex-col gap-6 w-full lg:w-[772px]">
+          <div data-reveal className="flex flex-col gap-6 w-full lg:w-[772px]">
             <h1 className="text-title text-[var(--color-black-50)]">
               {project.title}
             </h1>
@@ -22,7 +22,7 @@ export function WorkHero({ project }: { project: WorkProject }) {
           </div>
 
           {/* Hero image */}
-          <div className="relative w-full lg:w-[485px] h-[280px] lg:h-[363px] rounded-lg overflow-hidden shrink-0">
+          <div data-reveal="image" className="relative w-full lg:w-[485px] h-[280px] lg:h-[363px] rounded-lg overflow-hidden shrink-0">
             <Image
               src={project.heroImage}
               alt={project.title}
@@ -35,7 +35,7 @@ export function WorkHero({ project }: { project: WorkProject }) {
         </div>
 
         {/* Keyword chips */}
-        <div className="flex flex-wrap gap-4 justify-center">
+        <div data-reveal className="flex flex-wrap gap-4 justify-center">
           {project.chips.map((chip) => (
             <Chip key={chip.label} label={chip.label} size="large" />
           ))}

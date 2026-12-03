@@ -32,13 +32,13 @@ export function Contact() {
       id="contact"
       className="max-w-[1600px] mx-auto px-6 md:px-12 py-20"
     >
-      <h2 className="text-heading text-[var(--color-black-50)] mb-6">
+      <h2 data-reveal className="text-heading text-[var(--color-black-50)] mb-6">
         Lets chat
       </h2>
 
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+      <div data-reveal-group className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
         {/* Email + copy: one bordered box (Figma: contact-content) */}
-        <div className="flex w-full max-w-full flex-col overflow-hidden rounded-lg border border-[var(--color-primary-200)] sm:w-[465px] sm:flex-row">
+        <div data-reveal className="flex w-full max-w-full flex-col overflow-hidden rounded-lg border border-[var(--color-primary-200)] sm:w-[465px] sm:flex-row">
           {/* Email (Figma: contact-email) */}
           <div className="flex min-w-0 flex-1 items-center bg-[var(--color-white)] px-[10px] py-4">
             <a
@@ -75,7 +75,7 @@ export function Contact() {
         </div>
 
         {/* Social links (Figma: contact-links) */}
-        <nav aria-label="Social links">
+        <nav data-reveal aria-label="Social links">
           <ul className="flex flex-wrap gap-x-[35px] gap-y-3">
             {socialLinks.map(({ label, href }) => (
               <li key={label}>

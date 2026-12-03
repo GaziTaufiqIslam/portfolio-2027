@@ -119,12 +119,12 @@ export function TicketPunch() {
       onPointerUp={() => setPressed(false)}
       onPointerCancel={() => setPressed(false)}
     >
-      <div className="flex flex-col gap-[10px] text-[var(--color-black-50)] max-lg:items-center max-lg:text-center">
+      <div data-reveal className="flex flex-col gap-[10px] text-[var(--color-black-50)] max-lg:items-center max-lg:text-center">
         <h2 className="text-heading">📣 Tickets please!</h2>
         <p className="text-body">Punch the ticket to continue the ride</p>
       </div>
 
-      <div className="flex items-center gap-8 sm:gap-10 lg:gap-[115px] lg:mr-[clamp(0px,11.2vw,161px)]">
+      <div data-reveal className="flex items-center gap-8 sm:gap-10 lg:gap-[115px] lg:mr-[clamp(0px,11.2vw,161px)]">
         <div className={styles.stage}>
           <div
             role="button"

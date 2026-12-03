@@ -1,13 +1,16 @@
 'use client'
 
 import Image from 'next/image'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatedLogo } from '@/components/ui/AnimatedLogo'
 import { cityBuildings, cityKeyframesCss, tramKeyframesCss } from './loaderScene'
 
 /** sessionStorage key. Must match the inline script in app/layout.tsx. */
 const STORAGE_KEY = 'loaderSeen'
 /** Minimum time the loader stays up, measured from navigation start (3 tram bounces). */
 const MIN_MS = 1500
+/** Seconds the logo takes to write itself: 2 s sped up 1.125x (the full-length original is about 5.6 s) */
+const LOGO_WRITE_S = 2 / 1.125
 /** Safety cap: start the swipe even if something never finishes loading. */
 const MAX_MS = 8000
 
@@ -26,6 +29,8 @@ type Phase = 'loading' | 'wiping' | 'done'
  */
 export function Loader() {
   const [phase, setPhase] = useState<Phase>('loading')
+  // Set by the logo when it has finished writing, so the swipe never cuts it off
+  const logoDone = useRef<() => void>(() => {})
 
   useEffect(() => {
     // Already shown this session: CSS has hidden it, so just unmount.
@@ -36,7 +41,8 @@ export function Loader() {
 
     let cancelled = false
     const startWipe = () => {
-      if (!cancelled) setPhase('wiping')
+      // Only from 'loading': the 8 second safety cap must not restart a swipe that already finished
+      if (!cancelled) setPhase((p) => (p === 'loading' ? 'wiping' : p))
     }
 
     const windowLoaded =
@@ -49,12 +55,17 @@ export function Loader() {
 
     // performance.now() counts from navigation start, which is about when the
     // server-rendered loader first painted.
+    // The logo finishes writing before the swipe starts. With reduced motion it is already finished.
+    const logoWritten = new Promise<void>((resolve) => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) resolve()
+      else logoDone.current = resolve
+    })
     const elapsed = performance.now()
     const minWait = new Promise<void>((resolve) =>
       setTimeout(resolve, Math.max(0, MIN_MS - elapsed))
     )
 
-    Promise.all([windowLoaded, fontsReady, minWait]).then(startWipe)
+    Promise.all([windowLoaded, fontsReady, minWait, logoWritten]).then(startWipe)
     const cap = setTimeout(startWipe, Math.max(0, MAX_MS - elapsed))
 
     return () => {
@@ -63,6 +74,12 @@ export function Loader() {
     }
   }, [])
 
+  // Halfway through the swipe the page starts to show, so the reveal animations begin then
+  useEffect(() => {
+    if (phase !== 'wiping') return
+    const t = setTimeout(() => document.documentElement.classList.add('loader-revealed'), 500)
+    return () => clearTimeout(t)
+  }, [phase])
   function handleAnimationEnd(e: React.AnimationEvent<HTMLDivElement>) {
     // The tram loops forever and never fires this; the screen-hide animation
     // also ends here, so only react to the swipe (or the reduced-motion fade).
@@ -104,14 +121,12 @@ export function Loader() {
             </div>
           </div>
 
-          <Image
-            src="/images/logo/wordmark.svg"
-            alt=""
-            width={179}
-            height={69}
-            priority
-            // 48px, or 4vh if that is larger
-            className="mt-[max(48px,4vh)] object-contain"
+          {/* 179px wide as before. 48px above it, or 4vh if that is larger. */}
+          <AnimatedLogo
+            trigger="inview"
+            duration={LOGO_WRITE_S}
+            onComplete={() => logoDone.current()}
+            className="mt-[max(48px,4vh)] w-[179px]"
           />
           <p className="text-body mt-4 whitespace-nowrap text-[var(--color-black)]">
             Product Designer | UI Engineer

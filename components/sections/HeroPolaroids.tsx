@@ -115,6 +115,7 @@ export function HeroPolaroids({ groups, className }: HeroPolaroidsProps) {
   return (
     <div
       role="img"
+      data-reveal
       aria-label="Polaroid photos of Gazi Taufiq"
       className={cn(styles.root, open && styles.open, intro && styles.intro, '[--s:0.75] lg:[--s:0.85] xl:[--s:1]', className)}
       onPointerEnter={onEnter}

@@ -23,7 +23,7 @@ export function Hero() {
           {/* Title block */}
           <div className="flex flex-col gap-6">
             {/* Overline */}
-            <div className="flex items-center gap-2">
+            <div data-reveal className="flex items-center gap-2">
               <span className="text-small text-[var(--color-text-secondary)]">
                 Currently designing Hospitality @
               </span>
@@ -38,7 +38,7 @@ export function Hero() {
             </div>
 
             {/* Main headline */}
-            <h1 className="text-title text-[var(--color-black-50)]">
+            <h1 data-reveal className="text-title text-[var(--color-black-50)]">
               Product designer working in{' '}
               <span className="text-[var(--color-accent-500)]">B2B SaaS</span>{' '}
               (Hospitality) with a Masters from NID, shipping{' '}
@@ -48,7 +48,7 @@ export function Hero() {
           </div>
 
           {/* Keyword chips */}
-          <div className="flex flex-wrap gap-4">
+          <div data-reveal className="flex flex-wrap gap-4">
             {keywords.map((kw) => (
               <Chip key={kw} label={kw} size="large" />
             ))}

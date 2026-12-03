@@ -39,9 +39,10 @@ export function SideQuestCard({ project }: SideQuestCardProps) {
   return (
     // Polaroid: white frame with 20px sides, 32px top, 24px bottom. The border and
     // shadow only appear on hover (the border is transparent until then so nothing shifts).
-    <div className="flex flex-col gap-6 rounded-2xl border border-transparent bg-[var(--color-white)] px-5 pt-8 pb-6 transition-[border-color,box-shadow] duration-300 hover:border-[var(--color-primary-200)] hover:shadow-soft">
+    <div data-reveal className="flex flex-col gap-6 rounded-2xl border border-transparent bg-[var(--color-white)] px-5 pt-8 pb-6 transition-[border-color,box-shadow] duration-300 hover:border-[var(--color-primary-200)] hover:shadow-soft">
       {/* Thumbnail: looping video by default (image underneath as fallback), paused on hover */}
       <div
+        data-reveal="image"
         className="relative w-full aspect-[481/400] overflow-hidden rounded-[4px]"
         onPointerEnter={project.video ? handlePointerEnter : undefined}
         onPointerLeave={project.video ? handlePointerLeave : undefined}

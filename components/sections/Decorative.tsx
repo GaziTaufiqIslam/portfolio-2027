@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { cn } from '@/lib/utils'
-import { playSound } from '@/lib/sound'
+import { playRandom, preloadSounds } from '@/lib/sound'
 import styles from './Decorative.module.css'
 
 /**
@@ -30,9 +30,10 @@ const STORAGE_KEY = 'decorativePositions'
 
 /** How long the sticker takes to catch up with the pointer (ms). Bigger = lazier trail. */
 const TRAIL_MS = 60
-/** Played when a sticker is picked up (once it starts to move) and when it lands */
-const PICKUP_SOUND_SRC = '/audio/pickup.mp3'
-const PLACE_SOUND_SRC = '/audio/place.mp3'
+/** Variations played when a sticker is picked up (once it starts to move) and when it lands.
+    Each time one is picked at random, never the same one twice in a row. */
+const PICKUP_SOUNDS = [1, 2, 3, 4].map((n) => '/audio/card-pick-' + n + '.mp3')
+const PLACE_SOUNDS = [1, 2, 3, 4].map((n) => '/audio/card-drop-' + n + '.mp3')
 /** Movement under this (px) still counts as a click, not a drag. */
 const DRAG_THRESHOLD_PX = 3
 /** The sticker has "arrived" once it is within this many px of where it is heading. */
@@ -135,6 +136,11 @@ export function Decorative() {
   // Stacking order, last = on top. Whatever you touched last sits above the rest.
   const [stack, setStack] = useState<string[]>(() => stickers.map((s) => s.id))
 
+  // Load all the sticker sounds once, so the first drag has no delay
+  useEffect(() => {
+    preloadSounds(PICKUP_SOUNDS)
+    preloadSounds(PLACE_SOUNDS)
+  }, [])
   // Apply remembered positions before the first paint after hydration
   useLayoutEffect(() => {
     setSaved(readSaved())
@@ -227,7 +233,7 @@ export function Decorative() {
     apply(d)
     const final = d.final
     if (final) {
-      playSound(PLACE_SOUND_SRC)
+      playRandom(PLACE_SOUNDS)
       // Commit the new left/top to the DOM first, then drop the offset, so there is no jump
       flushSync(() => setSaved((prev) => ({ ...prev, [d.id]: final })))
     }
@@ -280,7 +286,7 @@ export function Decorative() {
     if (!d.moved) {
       if (Math.hypot(e.clientX - d.startClient.x, e.clientY - d.startClient.y) < DRAG_THRESHOLD_PX) return
       d.moved = true
-      playSound(PICKUP_SOUND_SRC)
+      playRandom(PICKUP_SOUNDS)
       d.lastTime = performance.now()
       d.raf = requestAnimationFrame(tick)
     }
